@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="meta.title">Crosscheck: two operators, a very important job</title>
+  <meta name="description" data-i18n-attr="content:meta.description" content="A two-player co-op puzzle game set in a nuclear plant. One of you sits at the reactor console. The other holds the manual.">
+  <meta property="og:title" content="Crosscheck">
+  <meta property="og:description" content="Two operators, a very important job. A two-player co-op puzzle game set in a nuclear plant.">
+  <meta property="og:image" content="assets/og.jpg">
+  <meta name="theme-color" content="#2b231d">
+  <link rel="icon" type="image/png" sizes="256x256" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:ital,wght@0,400;0,500;0,600;1,400&family=MuseoModerno:wght@600;800&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/parallax/03-console.webp">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#manual" data-i18n="hero.readManual">Read the manual</a>
+
+  <header class="topbar">
+    <a class="topbar__logo" href="#top"><img src="assets/logo.webp" alt="Crosscheck" width="1200" height="227"></a>
+    <nav class="topbar__nav">
+      <a class="topbar__link" href="#manual" data-i18n="nav.manual">Manual</a>
+      <a class="topbar__link" href="#trailer" data-i18n="nav.trailer">Trailer</a>
+      <label class="lang">
+        <span class="visually-hidden" data-i18n="lang.label">Language</span>
+        <select id="site-lang" class="lang__select"></select>
+      </label>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Layered control room. As the page scrolls away, the far layers lag behind the near ones. -->
+    <section class="hero" id="top">
+      <div class="scene" aria-hidden="true">
+        <div class="layer" data-lag="0.62"><img src="assets/parallax/01-back.webp" alt=""></div>
+        <canvas class="layer dust" data-lag="0.58"></canvas>
+        <div class="layer" data-lag="0.42"><img src="assets/parallax/02-room.webp" alt=""></div>
+        <div class="layer" data-lag="0.22"><img src="assets/parallax/03-console.webp" alt=""></div>
+        <div class="layer" data-lag="0"><img src="assets/parallax/04-front.webp" alt=""></div>
+        <div class="layer layer--atmos" data-lag="0.5"><img src="assets/parallax/05-atmosphere.webp" alt=""></div>
+        <div class="scrim"></div>
+      </div>
+
+      <div class="hero__content">
+        <h1 class="hero__logo"><img src="assets/logo.webp" alt="Crosscheck" width="1200" height="227"></h1>
+        <p class="hero__tagline" data-i18n="hero.tagline">Two operators, a very important job.</p>
+        <p class="hero__lede" data-i18n="hero.lede">A two-player co-op puzzle game set in a nuclear plant. Describe, listen and act before time runs out.</p>
+        <div class="actions">
+          <a class="btn" href="https://store.steampowered.com/app/5663480/Crosscheck/" data-i18n="nav.wishlist">Wishlist on Steam</a>
+          <a class="btn btn--ghost" href="#manual" data-i18n="hero.readManual">Read the manual</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- The manual: read in the page or download -->
+    <section class="manual" id="manual" aria-labelledby="manual-title">
+      <svg class="orbits" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <ellipse cx="980" cy="120" rx="520" ry="180" transform="rotate(-28 980 120)"/>
+        <ellipse cx="980" cy="120" rx="520" ry="180" transform="rotate(32 980 120)"/>
+        <ellipse cx="160" cy="760" rx="460" ry="150" transform="rotate(18 160 760)"/>
+      </svg>
+
+      <div class="manual__inner">
+        <div class="manual__intro">
+          <!-- Same lockup as the manual cover: wordmark, line–star–line, then the word "Manual" -->
+          <h2 id="manual-title" class="manual__title">
+            <img src="assets/logo.webp" alt="Crosscheck" width="1200" height="227">
+            <span data-i18n="manual.word">Manual</span>
+          </h2>
+          <p data-i18n="manual.text">This is the Specialist's half of the game. Read it here, or download it and print it. The second player doesn't need a second PC.</p>
+
+          <div class="manual__controls">
+            <label class="field">
+              <span data-i18n="manual.lang">Manual language</span>
+              <select id="manual-lang"></select>
+            </label>
+            <a id="manual-download" class="btn btn--paper" href="manual/CrosscheckManual_en.pdf" download data-i18n="manual.download">Download PDF</a>
+          </div>
+        </div>
+
+        <div class="viewer" id="viewer" tabindex="0" aria-roledescription="carousel">
+          <div class="viewer__stage" id="viewer-stage"></div>
+          <div class="viewer__bar">
+            <button class="viewer__btn" id="viewer-prev" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+              <span class="visually-hidden" data-i18n="manual.prev">Previous page</span>
+            </button>
+            <p class="viewer__count" id="viewer-count" aria-live="polite"></p>
+            <button class="viewer__btn" id="viewer-next" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+              <span class="visually-hidden" data-i18n="manual.next">Next page</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trailer on YouTube. Only the poster loads with the page; the player loads when someone presses play.
+         Without JavaScript the link simply opens the video on YouTube. -->
+    <section class="trailer" id="trailer" aria-labelledby="trailer-title">
+      <h2 id="trailer-title" class="trailer__title" data-i18n="trailer.title">Watch the trailer</h2>
+      <div class="trailer__frame">
+        <a class="yt" href="https://www.youtube.com/watch?v=QolUnvOlGR4" data-yt="QolUnvOlGR4">
+          <img src="assets/trailer-poster.jpg" alt="" width="1920" height="1080" loading="lazy">
+          <span class="yt__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+          <span class="visually-hidden" data-i18n="trailer.play">Play the trailer</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- How it plays: two roles, one emergency -->
+    <section class="roles" aria-labelledby="roles-title">
+      <div class="roles__head">
+        <h2 id="roles-title" data-i18n="beat3.title">Neither of you can save the plant alone.</h2>
+        <p data-i18n="beat3.text">When an emergency hits, a module powers on and its countdown starts. Every wrong move counts against you.</p>
+      </div>
+      <!-- Switch seats: you only ever see your own half of the game -->
+      <div class="station" data-view="operator">
+        <div class="tabs" role="tablist">
+          <button class="tab" role="tab" id="tab-operator" aria-controls="seat-view" aria-selected="true" data-seat="operator" data-i18n="roles.operator">Operator</button>
+          <button class="tab" role="tab" id="tab-specialist" aria-controls="seat-view" aria-selected="false" tabindex="-1" data-seat="specialist" data-i18n="roles.specialist">Specialist</button>
+        </div>
+
+        <div class="seat" id="seat-view" role="tabpanel" aria-labelledby="tab-operator">
+          <div class="seat__screen">
+            <div class="seat__view seat__view--operator">
+              <img src="assets/operator.webp" alt="" width="878" height="420" loading="lazy">
+              <p class="bubble bubble--operator" data-i18n="roles.opSays">There's a box with an X, a circle, and… a bow tie?</p>
+              <p class="blind"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18M10.6 5.1A10 10 0 0 1 12 5c5 0 9 4.5 10 7a13 13 0 0 1-3.2 4.3M6.6 6.6C4.4 8 2.8 10 2 12c1 2.5 5 7 10 7a9.6 9.6 0 0 0 4.4-1.1M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg><span data-i18n="roles.opBlind">Can't see the manual.</span></p>
+            </div>
+            <div class="seat__view seat__view--specialist">
+              <div class="seat__page"><img id="role-page" src="manual/en/4.webp" alt="" width="1240" height="1755" loading="lazy"></div>
+              <p class="bubble bubble--specialist" data-i18n="roles.spSays">Bow tie, page 3. Don't touch anything yet.</p>
+              <p class="blind"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18M10.6 5.1A10 10 0 0 1 12 5c5 0 9 4.5 10 7a13 13 0 0 1-3.2 4.3M6.6 6.6C4.4 8 2.8 10 2 12c1 2.5 5 7 10 7a9.6 9.6 0 0 0 4.4-1.1M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg><span data-i18n="roles.spBlind">Can't see the plant.</span></p>
+            </div>
+          </div>
+          <div class="seat__text seat__text--operator">
+            <h3 data-i18n="beat1.title">One of you sits at the console.</h3>
+            <p data-i18n="beat1.text">The Control Room Operator sees the plant, its panels and its alarms, and is the only one who can act on them. But they can't see the manual.</p>
+          </div>
+          <div class="seat__text seat__text--specialist">
+            <h3 data-i18n="beat2.title">The other holds the manual.</h3>
+            <p data-i18n="beat2.text">The Reactor Specialist never sees the plant, only what the operator describes. Find the right procedure and talk them through it.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="facts" aria-label="Crosscheck">
+      <div class="facts__inner">
+        <div class="fact">
+          <h3 data-i18n="facts.players.title">Two players</h3>
+          <p data-i18n="facts.players.text">Online co-op, or side by side on one screen.</p>
+        </div>
+        <div class="fact">
+          <h3 data-i18n="facts.pc.title">One PC is enough</h3>
+          <p data-i18n="facts.pc.text">The Specialist only needs the manual, on paper or on a phone.</p>
+        </div>
+        <div class="fact">
+          <h3 data-i18n="facts.langs.title">10 languages</h3>
+          <p data-i18n="facts.langs.text">Play, and read the manual, in your own language.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing">
+      <h2 data-i18n="cta.title">Your first shift at Alpha Central starts soon.</h2>
+      <p data-i18n="cta.text">Find a partner and add Crosscheck to your wishlist.</p>
+      <a class="btn" href="https://store.steampowered.com/app/5663480/Crosscheck/" data-i18n="nav.wishlist">Wishlist on Steam</a>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p data-i18n="footer.made">Made by Joan Lluis Fabra and Judit Cardona Alberich.</p>
+    <p>© 2026 Crosscheck Studio</p>
+    <p class="footer__fine" data-i18n="footer.fiction">All characters, events, locations and systems in this game are fictional.</p>
+  </footer>
+
+  <dialog class="zoom" id="zoom">
+    <form method="dialog"><button class="zoom__close" type="submit" data-i18n="manual.close">Close</button></form>
+    <img id="zoom-img" alt="">
+  </dialog>
+
+  <script src="i18n.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
